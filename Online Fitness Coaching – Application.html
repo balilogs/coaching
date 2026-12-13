@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Online Fitness Coaching – Application</title>
+<meta name="claude:search" content="A mobile-friendly fitness coaching application form. Prospective clients fill in goals, body stats, training and diet details, then send the completed application to the coach on WhatsApp or email. Bold dark-and-lime look, similar to an intake or onboarding questionnaire.">
+<style>
+:root{--bg:#f6f6f2;--card:#fff;--ink:#14161a;--mute:#5d636e;--line:#dcdcd4;--acc:#c6f432;--acc-ink:#14161a;--err:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1114;--card:#191c21;--ink:#f2f3f0;--mute:#9aa1ac;--line:#2b3038;--err:#ff7b6b}}
+:root[data-theme="dark"]{--bg:#0f1114;--card:#191c21;--ink:#f2f3f0;--mute:#9aa1ac;--line:#2b3038;--err:#ff7b6b}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+.hero{background:#14161a;color:#f2f3f0;border-radius:20px;padding:28px 22px;margin-bottom:18px}
+.hero h1{margin:0 0 8px;font-size:1.9rem;line-height:1.15}
+.hero h1 span{color:var(--acc)}
+.hero p{margin:0;color:#b9bec7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 12px;font-size:1.05rem}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;padding:12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+textarea{min-height:80px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:500;font-size:.9rem}
+.chips input{display:none}
+.chips span{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:99px;cursor:pointer;background:var(--bg)}
+.chips input:checked+span{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font:700 1rem inherit;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none;margin-top:10px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.err{color:var(--err);font-size:.85rem;min-height:1.2em;margin-top:6px}
+.bad{border-color:var(--err)!important}
+#done{display:none}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:.85rem/1.5 ui-monospace,Menlo,monospace;max-height:260px;overflow:auto}
+.note{color:var(--mute);font-size:.85rem;text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<h1>Let’s build your <span>transformation</span></h1>
+<p>Fill this in honestly – it takes about 4 minutes. I’ll review it and message you with a plan and next steps.</p>
+</div>
+
+<div id="formWrap">
+<form id="f" novalidate>
+<div class="card"><h2>1. About you</h2>
+<label>Full name</label><input id="name" autocomplete="name" required>
+<div class="row">
+<div><label>Age</label><input id="age" type="number" inputmode="numeric" min="14" max="80" required></div>
+<div><label>Gender</label><select id="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+</div>
+<label>City</label><input id="city" autocomplete="address-level2">
+<label>WhatsApp number</label><input id="phone" type="tel" inputmode="tel" placeholder="+91 98XXXXXXXX" required>
+<label>Instagram handle <small>(optional)</small></label><input id="ig" placeholder="@yourname">
+</div>
+
+<div class="card"><h2>2. Your goal</h2>
+<label>Main goal</label>
+<div class="chips" data-single="goal">
+<label><input type="radio" name="goal" value="Fat loss" checked><span>Fat loss</span></label>
+<label><input type="radio" name="goal" value="Muscle gain"><span>Muscle gain</span></label>
+<label><input type="radio" name="goal" value="Body recomposition"><span>Recomposition</span></label>
+<label><input type="radio" name="goal" value="General fitness"><span>General fitness</span></label>
+</div>
+<label>Why now? <small>What do you want to change?</small></label><textarea id="why"></textarea>
+<div class="row">
+<div><label>Height (cm)</label><input id="ht" type="number" inputmode="decimal"></div>
+<div><label>Weight (kg)</label><input id="wt" type="number" inputmode="decimal"></div>
+</div>
+<label>Target weight (kg) <small>(optional)</small></label><input id="tw" type="number" inputmode="decimal">
+</div>
+
+<div class="card"><h2>3. Training</h2>
+<label>Experience</label>
+<select id="exp"><option>Beginner (0–6 months)</option><option>Intermediate (6 months – 2 years)</option><option>Advanced (2+ years)</option></select>
+<div class="row">
+<div><label>Days per week</label><select id="days"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+<div><label>Where?</label><select id="where"><option>Gym</option><option>Home</option><option>Both</option></select></div>
+</div>
+<label>Equipment you have <small>(if home)</small></label><input id="equip" placeholder="Dumbbells, bands, pull-up bar…">
+<label>Injuries or medical conditions</label><textarea id="inj" placeholder="Write “None” if nothing"></textarea>
+</div>
+
+<div class="card"><h2>4. Nutrition & lifestyle</h2>
+<label>Diet type</label>
+<div class="chips">
+<label><input type="radio" name="diet" value="Vegetarian"><span>Veg</span></label>
+<label><input type="radio" name="diet" value="Eggetarian"><span>Eggetarian</span></label>
+<label><input type="radio" name="diet" value="Non-veg" checked><span>Non-veg</span></label>
+<label><input type="radio" name="diet" value="Vegan"><span>Vegan</span></label>
+</div>
+<label>Allergies / foods you avoid</label><input id="all">
+<div class="row">
+<div><label>Meals per day</label><select id="meals"><option>2</option><option>3</option><option selected>4</option><option>5+</option></select></div>
+<div><label>Sleep (hours)</label><select id="sleep"><option>Under 5</option><option>5–6</option><option selected>6–7</option><option>7–8</option><option>8+</option></select></div>
+</div>
+<label>Daily activity</label>
+<select id="act"><option>Desk job, mostly seated</option><option>Light movement</option><option>On my feet most of the day</option><option>Physically demanding</option></select>
+</div>
+
+<div class="card"><h2>5. Coaching plan</h2>
+<label>Which plan are you interested in?</label>
+<div class="chips">
+<label><input type="radio" name="plan" value="1 month (₹5,000)" checked><span>1 month · ₹5,000</span></label>
+<label><input type="radio" name="plan" value="3 months (₹12,000)"><span>3 months · ₹12,000</span></label>
+</div>
+<p class="note" style="text-align:left;margin:10px 0 0">3 months works out to ₹4,000 per month – you save ₹3,000.</p>
+<label>Anything else I should know?</label><textarea id="more"></textarea>
+</div>
+
+<div class="err" id="err" role="alert"></div>
+<button class="btn" type="submit">Submit application</button>
+<p class="note">Your answers stay on your device until you choose to send them.</p>
+</form>
+</div>
+
+<div id="done">
+<div class="card">
+<h2>You’re almost done 🎉</h2>
+<p style="margin:0 0 10px;color:var(--mute)">Tap below to send your application to me. Review the summary first if you like.</p>
+<pre id="sum"></pre>
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+<a class="btn alt" id="mail" href="#">Send by email</a>
+<button class="btn alt" id="copy" type="button">Copy summary</button>
+<button class="btn alt" id="edit" type="button">Edit my answers</button>
+</div>
+</div>
+</div>
+
+<script>
+// ⚙️ Coach settings: change these two values
+var COACH_WHATSAPP = "919999999999"; // country code + number, digits only
+var COACH_EMAIL = "coach@example.com";
+
+var $ = function(id){return document.getElementById(id)};
+function radio(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:""}
+function v(id){return $(id).value.trim()}
+
+function build(){
+  var L=[
+    "NEW COACHING APPLICATION","",
+    "Name: "+v("name"),"Age: "+v("age")+" | Gender: "+v("gender"),
+    "City: "+(v("city")||"-"),"WhatsApp: "+v("phone"),"Instagram: "+(v("ig")||"-"),"",
+    "Goal: "+radio("goal"),"Why now: "+(v("why")||"-"),
+    "Height: "+(v("ht")||"-")+" cm | Weight: "+(v("wt")||"-")+" kg | Target: "+(v("tw")||"-")+" kg","",
+    "Experience: "+v("exp"),"Days/week: "+v("days")+" | Where: "+v("where"),
+    "Equipment: "+(v("equip")||"-"),"Injuries: "+(v("inj")||"-"),"",
+    "Diet: "+radio("diet"),"Avoid/allergies: "+(v("all")||"-"),
+    "Meals/day: "+v("meals")+" | Sleep: "+v("sleep")+" hrs","Activity: "+v("act"),"",
+    "Plan interest: "+radio("plan"),"Notes: "+(v("more")||"-")
+  ];
+  return L.join("\n");
+}
+
+$("f").addEventListener("submit",function(e){
+  e.preventDefault();
+  var bad=[];
+  ["name","age","phone"].forEach(function(id){
+    var el=$(id),ok=el.value.trim()!=="";
+    if(id==="phone")ok=ok&&el.value.replace(/\D/g,"").length>=10;
+    el.classList.toggle("bad",!ok);if(!ok)bad.push(id);
+  });
+  if(bad.length){$("err").textContent="Please fill in your name, age and a valid WhatsApp number.";$(bad[0]).focus();return}
+  $("err").textContent="";
+  var t=build();
+  $("sum").textContent=t;
+  $("wa").href="https://wa.me/"+COACH_WHATSAPP+"?text="+encodeURIComponent(t);
+  $("mail").href="mailto:"+COACH_EMAIL+"?subject="+encodeURIComponent("Coaching application – "+v("name"))+"&body="+encodeURIComponent(t);
+  $("formWrap").style.display="none";$("done").style.display="block";window.scrollTo(0,0);
+});
+
+$("copy").addEventListener("click",function(){
+  var b=this,t=$("sum").textContent;
+  function ok(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy summary"},1800)}
+  try{navigator.clipboard.writeText(t).then(ok,function(){b.textContent="Select the text above to copy"})}
+  catch(x){b.textContent="Select the text above to copy"}
+});
+$("edit").addEventListener("click",function(){
+  $("done").style.display="none";$("formWrap").style.display="block";window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>
